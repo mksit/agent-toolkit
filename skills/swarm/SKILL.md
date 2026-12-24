@@ -4,9 +4,9 @@ license: Apache-2.0
 disable-model-invocation: true
 description: >-
   Implements a reviewed design. Writes a workflow file that splits the design's
-  plan into stages, then runs each stage with a fresh implementer, one verified
-  commit and one comment on the design issue per stage, and a fresh review of
-  the whole diff at the end. Use when a design document or design issue is ready
+  plan into stages, then runs independent stages in parallel, each with a fresh
+  implementer, one narrow check, one commit and one comment on the design issue,
+  and runs the full checks and a fresh review of the whole diff once at the end. Use when a design document or design issue is ready
   to build, or to resume one that is partly built. Don't use for a small change
   without a design (use egm-lite).
 metadata:
@@ -72,31 +72,47 @@ merge, a new issue, or any other change to an issue.
 
 Follow the [example](references/workflow.md).
 
-- A stage is the smallest group of numbered plan entries that leaves the
-  repository building and has a check. Every entry is in exactly one stage.
+- A stage is a group of numbered plan entries that one implementer builds in
+  one pass, and that leaves the repository building. Put entries that change the
+  same files, or that need each other, in one stage. Every entry is in exactly
+  one stage.
+- Plan for width. Stages with no arrow between them run at the same time, so
+  split work that touches different files into separate stages, and do not
+  order stages that do not need each other.
 - Point to entries by number. Do not restate the design, or the two can differ.
 - `role` is a role in *Model Roles*. Use `hard implementation` for concurrency,
   GPU kernels, numerics, or an interface that several modules use.
-- `check` is a command from the design's verification plan. If the plan has none
-  for a stage, use the repository's own test or build command for those files.
-- An arrow means the second stage needs the first. The last stage is `review`.
+- `check` is the narrowest command that runs the code the stage changes, such as
+  one test file or one build target. Take it from the design's verification plan
+  or the repository's own commands. The full test suite, a slow end-to-end run
+  and a benchmark belong to `review`, not to a stage.
+- An arrow means the second stage needs code that the first one adds. Draw no
+  other arrow. Two stages with no path between them must not change the same
+  file. The last stage is `review`.
 - Do not record progress in the file. The commits hold it.
 
 ## Each stage
 
 1. Reread the workflow file, the design's plan, and `git log`. A stage is done
-   when a commit names it. Take the next stage whose earlier stages are done.
-   Run one stage at a time.
-2. Spawn one fresh implementer with the stage's role. Use your harness's
+   when a commit names it. Take every stage whose earlier stages are done, and
+   run them at the same time.
+2. Spawn one fresh implementer for each of them, all in one message, with the
+   stage's role. When more than one stage runs, give each implementer its own
+   git worktree of the branch (`isolation: worktree` in Claude Code, otherwise
+   `git worktree add --detach`), so that no stage sees another's half-finished
+   files. Use your harness's
    general agent type (`general-purpose` in Claude Code), not one from another
    plugin. Give it the design, the stage, and these rules: follow the
-   repository's own instructions, change only the files its entries name, do not
-   commit, and if the design is wrong or leaves a choice open, report it to you
+   repository's own instructions, change only the files its entries name, write
+   each new test first and report how it failed, run only the stage's `check`,
+   do not commit, and if the design is wrong or leaves a choice open, report it to you
    instead of deciding.
-3. Compare the diff with the entries, then run `check` yourself and follow
-   [prove](../prove/SKILL.md) for what the stage changed. The implementer
-   cannot pass its own stage. If either fails, give a new implementer the diff
-   and the failure.
+3. As each one returns, compare its diff with its entries. Apply the diff to
+   the branch's checkout, remove the worktree, and run the stage's `check`
+   yourself there. The implementer cannot pass its own stage. Run
+   nothing wider here: the review stage runs the full checks once. If a stage
+   fails, give a new implementer the diff and the failure, and go on with the
+   other stages.
 4. Commit only this stage's files. The message says what changed and the check's
    result, and ends with:
 
@@ -105,7 +121,7 @@ Follow the [example](references/workflow.md).
    Design-Stage: <stage> (entries <numbers>)
    ```
 
-5. Comment on the design issue, then go to the next stage without asking.
+5. Comment on the design issue, then take the next stages without asking.
 
 ## Decide and keep going
 
@@ -132,16 +148,17 @@ message.
 
 ## The review stage
 
-1. Run every check in the design's verification plan, and any
-   [prove](../prove/SKILL.md) run that a stage left for the end.
+1. Run every check in the design's verification plan once, and follow
+   [prove](../prove/SKILL.md) for the whole change. If a check fails, the
+   stage that owns the failing code is not done: fix it the same way as a stage.
 2. Spawn one fresh reviewer of the same agent type, and tell it to change
    nothing. Give it the design and the diff from the parent of the first stage's
    commit to now. Ask where the diff misses the design, goes past it, or breaks
    something, also in code outside the diff that depends on it, with a
    `file:line` for each finding.
 3. Check each finding at its citation. Fix the valid ones the same way as a
-   stage, with `Design-Stage: review-fix`, and run the checks again. Drop the
-   rest with a reason. Run one round.
+   stage, with `Design-Stage: review-fix`, and run again only the checks that the fix
+   can change. Drop the rest with a reason. Run one round.
 4. Report the issue, the commits by stage, every decision you made, the check
    results, each finding and what you did with it, and what is blocked or
    unverified. Then stop.
