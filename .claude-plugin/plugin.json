@@ -26,8 +26,8 @@
     "./.claude-plugin/agents/style.md",
     "./.claude-plugin/agents/synthesizer.md",
     "./.claude-plugin/agents/zoom_out.md",
-    "./.claude-plugin/agents/worker.md",
-    "./.claude-plugin/agents/deep_worker.md",
+    "./.claude-plugin/agents/implementer.md",
+    "./.claude-plugin/agents/deep_implementer.md",
     "./.claude-plugin/agents/scout.md",
     "./.claude-plugin/agents/reviewer.md"
   ]

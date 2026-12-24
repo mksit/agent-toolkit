@@ -1,6 +1,6 @@
 ---
-name: deep-worker
-description: Swarm worker for a hard task: concurrency, GPU kernels, numerics, or an interface that several modules use.
+name: deep-implementer
+description: Swarm implementer for a hard task: concurrency, GPU kernels, numerics, or an interface that several modules use.
 license: Apache-2.0
 ---
 

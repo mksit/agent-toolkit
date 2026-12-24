@@ -1,6 +1,6 @@
 ---
-name: worker
-description: Swarm worker that builds one task of a workflow: reads, edits and runs checks.
+name: implementer
+description: Swarm implementer that builds one task of a workflow: reads, edits and runs checks.
 license: Apache-2.0
 ---
 

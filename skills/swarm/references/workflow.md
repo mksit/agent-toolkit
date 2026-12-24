@@ -7,17 +7,17 @@ inputs:
 tasks:
   store:
     title: Store each delivery attempt
-    agent: worker
+    agent: implementer
     directive: Build plan entries 1 and 2 of {{input.design}}.
     check: pytest tests/test_delivery_store.py
   retry:
     title: Retry failed deliveries
-    agent: deep-worker
+    agent: deep-implementer
     directive: Build plan entries 3 and 4 of {{input.design}}.
     check: pytest tests/test_retry.py
   docs:
     title: Document the retry settings
-    agent: worker
+    agent: implementer
     directive: Build plan entry 5 of {{input.design}}.
     check: mkdocs build --strict
   review:

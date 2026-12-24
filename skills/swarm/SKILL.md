@@ -41,7 +41,7 @@ issue, or any other change to an issue.
    - A task is one agent's slice. Its `directive` says what to do. With a
      design, it names plan entries by number, and every entry is in exactly one
      task.
-   - `agent` is `worker` for a task that changes files, `deep-worker` for
+   - `agent` is `implementer` for a task that changes files, `deep-implementer` for
      concurrency, GPU kernels, numerics, or an interface that several modules
      use, `scout` for a question that changes no file, and `reviewer` for the last task.
      The agent sets the tools and, through *Model Roles* of
@@ -66,7 +66,7 @@ issue, or any other change to an issue.
 
 Take every task whose earlier tasks are done. A task is done when a commit
 names it, or when this session holds its result. Spawn one agent for each, all
-in one message, of the type its `agent` names (`mksit:worker` in Claude Code),
+in one message, of the type its `agent` names (`mksit:implementer` in Claude Code),
 and pass the model and effort you noted for it in Frame. If your harness does not offer
 that agent, or the agent lacks a tool it needs, use the general agent type and
 tell it to read `agents/<agent>.md` of this plugin first. Give each agent that
@@ -116,7 +116,7 @@ the user to confirm a task, a choice, or a fix.
   smallest option that meets its goals and follows the repository. Add
   `Design-Decision: <choice and reason>` to the commit message.
 - **A task fails:** find the cause before the next attempt. Give the third
-  attempt to `deep-worker`. After three failures the task is blocked.
+  attempt to `deep-implementer`. After three failures the task is blocked.
 - **A check cannot run:** run the closest check that can. Commit with
   `Unverified: <check and reason>`.
 - **A task is blocked:** save its diff beside the workflow file, undo only that

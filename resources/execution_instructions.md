@@ -69,8 +69,8 @@ its role has for your harness.
 | coordination | `egm-synthesizer`, `egm-bootstrap-orchestrator` |
 | text review | `egm-comprehension`, `egm-structural`, `egm-style`, `egm-inventive-catalyst` |
 | research | `scout` |
-| implementation | `worker` |
-| hard implementation | `deep-worker` |
+| implementation | `implementer` |
+| hard implementation | `deep-implementer` |
 
 *   **No choice made**: If the file, the role's line, or a value for your
     harness is missing, or the subagent is not in the table, pass no model or
