@@ -67,7 +67,8 @@ its role has for your harness.
 | design critique | `egm-design` |
 | code and plan review | `egm-zoom-out`, `egm-codebase-details`, `egm-implementation-readiness`, both `egm-lite` reviewers, `reviewer` |
 | coordination | `egm-synthesizer`, `egm-bootstrap-orchestrator` |
-| text review | `egm-comprehension`, `egm-structural`, `egm-style`, `egm-inventive-catalyst`, `scout` |
+| text review | `egm-comprehension`, `egm-structural`, `egm-style`, `egm-inventive-catalyst` |
+| research | `scout` |
 | implementation | `worker` |
 | hard implementation | `deep-worker` |
 

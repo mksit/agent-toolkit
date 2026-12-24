@@ -39,6 +39,7 @@ design critique: claude = fable medium
 code and plan review: claude = opus high
 coordination: claude = fable medium
 text review: claude = sonnet high
+research: claude = sonnet high
 implementation: claude = sonnet high
 hard implementation: claude = opus high
 ```
