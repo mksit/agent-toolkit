@@ -62,7 +62,7 @@ or user familiarity, skip a gate, or grant permission to run tools.
 | Create or update documentation for an existing codebase | `egm-bootstrap` |
 | Compare checked-in documents with current code | `egm-drift-report` |
 | Finished change to check, or a measured number to trust | `prove` |
-| Choose the model or effort for subagent roles | `setup` |
+| Choose the model or effort for an agent | `setup` |
 | The last message was hard to understand | `pardon` |
 | Explore, plan, or critique a document in chat without independent review | `egm-in-chat`, when installed |
 

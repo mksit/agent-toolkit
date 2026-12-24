@@ -90,7 +90,7 @@ and pass absolute paths to the persona, standards, target document, and
 explicitly selected reading list. Do not pass the parent transcript, private
 reasoning, or answers the document is supposed to explain.
 
-Before you spawn any subagent, follow *Model Roles* in
+Before you spawn any subagent, follow *Agent Models* in
 `resources/execution_instructions.md`, resolved against the plugin root.
 
 Require the reviewer to read its persona, target, and every supplied standard

@@ -1,33 +1,37 @@
 ---
 name: setup
 disable-model-invocation: true
-description: Sets the model and effort that each subagent role uses in this harness, in ~/.agents/models.md.
+description: Sets the model and effort that each agent of this plugin uses in this harness, in ~/.agents/models.md.
 ---
 
 # Setup
 
 Write the user's model choices to `~/.agents/models.md`. All skills of this
-plugin and all harnesses share this file. *Model Roles* in
+plugin and all harnesses share this file. *Agent Models* in
 `../../resources/execution_instructions.md`, relative to this file, defines the
-roles and the line format. Read that section and the current file first.
+line format. The agents are the `name` of each file in `../../agents/`. Read
+that section, those names and the current file first.
 
 1.  **Find the choices.** Take the models and efforts that this harness's
     subagent tool accepts from the tool's own description. Do not name a model
     from memory. If the tool accepts neither, say so and stop.
 2.  **Ask once.** If the request already names the values, skip this step.
-    Otherwise show one table with each role, its current value for this harness,
-    and the value you propose, and ask the user to accept or correct it. Propose
-    the current value where there is one. For a role with no value, propose a
-    strong model for critique, review, coordination and hard implementation, and
-    a cheaper one for the other roles, each at `high` effort if the tool has it.
+    Otherwise show one table with each agent, its current value for this
+    harness, and the value you propose, and ask the user to accept or correct
+    it. Propose the current value where there is one. For an agent with no
+    value, propose a strong model for `deep-implementer`, `reviewer`,
+    `egm-design`, `egm-synthesizer`, `egm-bootstrap-orchestrator`,
+    `egm-zoom-out`, `egm-codebase-details` and `egm-implementation-readiness`,
+    and a cheaper one for the others, each at `high` effort if the tool has it.
     For Claude's `fable`, propose `medium`.
-3.  **Write the file.** Change only this harness's values for the roles that the
-    user accepted. Keep every other line, comment and harness value. For a role
-    that should use the session's model, remove this harness's value, and remove
-    the line when no value is left. If the file is new, start it with:
+3.  **Write the file.** Change only this harness's values for the agents that
+    the user accepted. Keep every other line, comment and harness value. Put
+    agents with the same values on one line. For an agent that should use the
+    session's model, remove this harness's value, and remove the line when no
+    value is left. If the file is new, start it with:
 
     ```text
-    # Models per subagent role: <role>: <harness> = <model> <effort>, <harness> = ...
+    # Models per agent: <agent>, <agent>: <harness> = <model> <effort>, <harness> = ...
     # No line, or no value for this harness: use the session's model.
     ```
 

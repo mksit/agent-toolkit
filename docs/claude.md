@@ -160,7 +160,7 @@ Reviewers cannot open URLs. Do not pass documentation URLs in
 `GoldfishContext` to Claude reviewers: save the raw page as a file in the
 workspace and pass that path instead.
 
-Before you spawn any subagent, follow *Model Roles* in
+Before you spawn any subagent, follow *Agent Models* in
 `resources/execution_instructions.md`. Pass the values as the `Agent`
 tool's `model` and `effort`; they override the adapter's `model: inherit`.
 

@@ -44,7 +44,7 @@ issue, or any other change to an issue.
    - `agent` is `implementer` for a task that changes files, `deep-implementer` for
      concurrency, GPU kernels, numerics, or an interface that several modules
      use, `scout` for a question that changes no file, and `reviewer` for the last task.
-     The agent sets the tools and, through *Model Roles* of
+     The agent sets the tools and, through *Agent Models* of
      [execution instructions](../../resources/execution_instructions.md), the
      model.
    - Plan for width. Tasks joined by `&`, or with no arrow between them, run at
@@ -54,7 +54,7 @@ issue, or any other change to an issue.
      one test file or one build target. The full suite and slow runs belong to
      the last task, `review`.
    - Do not record progress in the file. The commits hold it.
-5. Read *Model Roles* and `~/.agents/models.md` now, and note the model and
+5. Read *Agent Models* and `~/.agents/models.md` now, and note the model and
    effort for each agent in the workflow.
 6. If tasks change code and you are on the default branch, create a branch.
 7. **Show the workflow.** Before the first agent starts, your message to the

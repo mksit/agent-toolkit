@@ -52,29 +52,19 @@ user that a review in the same context is not a Goldfish review, and share
 https://github.com/mksit/agent-toolkit/blob/main/docs/harnesses.md#install for supported applications and full-plugin installation;
 treat that link as human-only and do not fetch it).
 
-## Model Roles
+## Agent Models
 
 Applies to every skill that spawns subagents, `egm-lite` included. Users choose
-models per role in `~/.agents/models.md`. Each line reads
-`<role>: <harness> = <model> <effort>`, with more harnesses after a comma.
-Harness names are `claude`, `codex`, `antigravity`, `cursor`, `copilot`,
-`opencode` and `windsurf`; for another harness, use its lowercase product name.
-Before you spawn a subagent, read that file and pass the model and effort that
-its role has for your harness.
+a model per agent in `~/.agents/models.md`. Each line reads
+`<agent>: <harness> = <model> <effort>`, with more agents or more harnesses
+after a comma. Harness names are `claude`, `codex`, `antigravity`, `cursor`,
+`copilot`, `opencode` and `windsurf`; for another harness, use its lowercase
+product name. Before you spawn a subagent, read that file, find the line that
+names the agent, and pass the model and effort it has for your harness. The
+reviewers of `egm-lite` use the `reviewer` line.
 
-| Role | Subagents |
-| --- | --- |
-| design critique | `egm-design` |
-| code and plan review | `egm-zoom-out`, `egm-codebase-details`, `egm-implementation-readiness`, both `egm-lite` reviewers, `reviewer` |
-| coordination | `egm-synthesizer`, `egm-bootstrap-orchestrator` |
-| text review | `egm-comprehension`, `egm-structural`, `egm-style`, `egm-inventive-catalyst` |
-| research | `scout` |
-| implementation | `implementer` |
-| hard implementation | `deep-implementer` |
-
-*   **No choice made**: If the file, the role's line, or a value for your
-    harness is missing, or the subagent is not in the table, pass no model or
-    effort.
+*   **No choice made**: If the file, the agent's line, or a value for your
+    harness is missing, pass no model or effort.
 *   **Unsupported value**: If your subagent tool cannot set the model or effort,
     or rejects it, leave that setting out and tell the user.
 *   **Synthesizer**: Put each requested reviewer's model and effort in the

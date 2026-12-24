@@ -1,5 +1,5 @@
 interface:
   display_name: "Setup"
-  short_description: "Choose the model for each subagent role"
+  short_description: "Choose the model for each agent"
 policy:
   allow_implicit_invocation: false
