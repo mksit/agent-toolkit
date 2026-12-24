@@ -41,16 +41,15 @@ issue, or any other change to an issue.
    - A task is one agent's slice. Its `directive` says what to do. With a
      design, it names plan entries by number, and every entry is in exactly one
      task.
-   - `agent` is `implementer` for a task that changes files, `scout` for a
-     question that changes no file, and `reviewer` for the last task. The agent
-     sets the tools.
+   - `agent` is `implementer` for a task that changes files, `fast-worker` for
+     a small change that the directive specifies completely (a mechanical edit,
+     boilerplate, a rename, a doc change), `scout` for a question that changes
+     no file, and `reviewer` for the last task.
    - `model` holds the task's model as `id` and its effort as `reasoning`. Read
      *Agent Models* of
      [execution instructions](../../resources/execution_instructions.md) and
      `~/.agents/models.md` now, and copy the agent's values for your harness
-     into each task. If the agent has none, leave `model` out. For
-     concurrency, GPU kernels, numerics, or an interface that several modules
-     use, give the task the `reviewer` line's values instead. The user may
+     into each task. If the agent has none, leave `model` out. The user may
      change one task's `model` in the file.
    - Plan for width. Tasks joined by `&`, or with no arrow between them, run at
      the same time. An arrow means the second task needs what the first one
@@ -121,8 +120,9 @@ the user to confirm a task, a choice, or a fix.
 - **The design or request leaves a choice, or is wrong about a detail:** take the
   smallest option that meets its goals and follows the repository. Add
   `Design-Decision: <choice and reason>` to the commit message.
-- **A task fails:** find the cause before the next attempt. Give the third
-  attempt the `reviewer` line's model. After three failures the task is blocked.
+- **A task fails:** find the cause before the next attempt. Give a
+  failed `fast-worker` task to `implementer`. Give the third attempt one step
+  more `reasoning`. After three failures the task is blocked.
 - **A check cannot run:** run the closest check that can. Commit with
   `Unverified: <check and reason>`.
 - **A task is blocked:** save its diff beside the workflow file, undo only that

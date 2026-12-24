@@ -19,11 +19,11 @@ that section, those names and the current file first.
     Otherwise show one table with each agent, its current value for this
     harness, and the value you propose, and ask the user to accept or correct
     it. Propose the current value where there is one. For an agent with no
-    value, propose a strong model for `reviewer`,
+    value, propose a strong model for `implementer`, `reviewer`,
     `egm-design`, `egm-synthesizer`, `egm-bootstrap-orchestrator`,
     `egm-zoom-out`, `egm-codebase-details` and `egm-implementation-readiness`,
     and a cheaper one for the others, each at `high` effort if the tool has it.
-    For Claude's `fable`, propose `medium`.
+    For Claude's `fable` and `opus`, propose `medium`.
 3.  **Write the file.** Change only this harness's values for the agents that
     the user accepted. Keep every other line, comment and harness value. Put
     agents with the same values on one line. For an agent that should use the

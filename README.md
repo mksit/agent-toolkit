@@ -35,12 +35,13 @@ The [install guide](docs/harnesses.md#install) covers the other harnesses.
 Run `/setup` (`/mksit:setup` in Claude Code). It proposes a model for each agent and writes your choices to `~/.agents/models.md`. All skills and harnesses read this one file. Each line is `<agent>: <harness> = <model> <effort>`, with more agents or more harnesses after a comma:
 
 ```text
-implementer: claude = sonnet high
+implementer: claude = opus medium
+fast-worker: claude = sonnet high
 scout: claude = sonnet high
-reviewer: claude = opus high
+reviewer: claude = opus medium
 egm-design: claude = fable medium
 egm-synthesizer, egm-bootstrap-orchestrator: claude = fable medium
-egm-zoom-out, egm-codebase-details, egm-implementation-readiness: claude = opus high
+egm-zoom-out, egm-codebase-details, egm-implementation-readiness: claude = opus medium
 egm-comprehension, egm-structural, egm-style, egm-inventive-catalyst: claude = sonnet high
 ```
 
