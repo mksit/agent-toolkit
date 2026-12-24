@@ -20,6 +20,7 @@ roles and the line format. Read that section and the current file first.
     the current value where there is one. For a role with no value, propose a
     strong model for critique, review, coordination and hard implementation, and
     a cheaper one for the other roles, each at `high` effort if the tool has it.
+    For Claude's `fable`, propose `medium`.
 3.  **Write the file.** Change only this harness's values for the roles that the
     user accepted. Keep every other line, comment and harness value. For a role
     that should use the session's model, remove this harness's value, and remove

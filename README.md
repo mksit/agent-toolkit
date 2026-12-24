@@ -35,9 +35,9 @@ The [install guide](docs/harnesses.md#install) covers the other harnesses.
 Run `/setup` (`/mksit:setup` in Claude Code). It proposes a model for each subagent role and writes your choices to `~/.agents/models.md`. All skills and harnesses read this one file. Each line is `<role>: <harness> = <model> <effort>`, with more harnesses after a comma:
 
 ```text
-design critique: claude = fable high
+design critique: claude = fable medium
 code and plan review: claude = opus high
-coordination: claude = fable high
+coordination: claude = fable medium
 text review: claude = sonnet high
 implementation: claude = sonnet high
 hard implementation: claude = opus high
