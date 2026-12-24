@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mksit",
+  "version": "0.2.0",
+  "description": "EGM design and review workflows, and personal skills.",
+  "author": {
+    "name": "mksit"
+  },
+  "homepage": "https://github.com/mksit/agent-toolkit",
+  "repository": "https://github.com/mksit/agent-toolkit",
+  "license": "Apache-2.0"
+}

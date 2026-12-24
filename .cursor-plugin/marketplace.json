@@ -1,0 +1,13 @@
+{
+  "name": "agent-toolkit",
+  "owner": {
+    "name": "mksit"
+  },
+  "plugins": [
+    {
+      "name": "mksit",
+      "source": "./",
+      "description": "EGM design and review workflows, and personal skills."
+    }
+  ]
+}

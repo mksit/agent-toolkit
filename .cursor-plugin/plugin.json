@@ -1,0 +1,13 @@
+{
+  "name": "mksit",
+  "version": "0.2.0",
+  "description": "EGM design and review workflows, and personal skills.",
+  "author": {"name": "mksit"},
+  "homepage": "https://github.com/mksit/agent-toolkit",
+  "repository": "https://github.com/mksit/agent-toolkit",
+  "license": "Apache-2.0",
+  "logo": ".cursor-plugin/assets/icon.svg",
+  "skills": "./skills/",
+  "agents": "./.cursor-plugin/agents/",
+  "rules": "./.cursor-plugin/rules/"
+}

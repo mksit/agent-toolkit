@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prove"
+  short_description: "Prove that a change works with real evidence"
+policy:
+  allow_implicit_invocation: false

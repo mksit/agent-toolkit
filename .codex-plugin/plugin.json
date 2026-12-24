@@ -1,0 +1,32 @@
+{
+  "name": "mksit",
+  "version": "0.2.0",
+  "description": "EGM design and review workflows, and personal skills.",
+  "author": {
+    "name": "mksit"
+  },
+  "homepage": "https://github.com/mksit/agent-toolkit",
+  "repository": "https://github.com/mksit/agent-toolkit",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Toolkit",
+    "shortDescription": "Develop ideas and review plans",
+    "longDescription": "Develop ideas and review plans in ChatGPT on web and desktop. EGM in Chat works from your conversation and supplied documents with same-context critique. Full EGM provides independent reviewers when the chat exposes verified fresh-context subagents and artifact access. Repository workflows additionally require repository access and command execution. Each workflow checks available tools before starting. Not an officially supported Google product.",
+    "developerName": "mksit",
+    "brandColor": "#1B6EF3",
+    "category": "Productivity",
+    "capabilities": ["Develop ideas", "Review plans and documents", "Check software against designs"],
+    "defaultPrompt": [
+      "Help me turn this idea into a clear plan.",
+      "Review this proposal for gaps and unclear assumptions.",
+      "Review this software design before we build it."
+    ],
+    "websiteURL": "https://github.com/mksit/agent-toolkit",
+    "supportURL": "https://github.com/mksit/agent-toolkit/issues",
+    "privacyPolicyURL": "https://policies.google.com/privacy",
+    "termsOfServiceURL": "https://github.com/mksit/agent-toolkit/blob/main/LICENSE",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}

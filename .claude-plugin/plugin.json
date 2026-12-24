@@ -1,0 +1,30 @@
+{
+  "name": "mksit",
+  "displayName": "Agent Toolkit",
+  "version": "0.2.0",
+  "description": "EGM design and review workflows, and personal skills.",
+  "author": {
+    "name": "mksit"
+  },
+  "homepage": "https://github.com/mksit/agent-toolkit",
+  "repository": "https://github.com/mksit/agent-toolkit",
+  "license": "Apache-2.0",
+  "keywords": ["spec-driven-development", "design-documents", "design-review"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/mksit/agent-toolkit/blob/main/docs/claude.md",
+  "supportUrl": "https://github.com/mksit/agent-toolkit/issues",
+  "privacyPolicyUrl": "https://policies.google.com/privacy",
+  "termsOfServiceUrl": "https://github.com/mksit/agent-toolkit/blob/main/LICENSE",
+  "agents": [
+    "./.claude-plugin/agents/bootstrap_orchestrator.md",
+    "./.claude-plugin/agents/codebase_details.md",
+    "./.claude-plugin/agents/comprehension.md",
+    "./.claude-plugin/agents/design_critic.md",
+    "./.claude-plugin/agents/implementation_readiness.md",
+    "./.claude-plugin/agents/inventive_catalyst.md",
+    "./.claude-plugin/agents/structural.md",
+    "./.claude-plugin/agents/style.md",
+    "./.claude-plugin/agents/synthesizer.md",
+    "./.claude-plugin/agents/zoom_out.md"
+  ]
+}
