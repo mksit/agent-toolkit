@@ -57,6 +57,7 @@ or user familiarity, skip a gate, or grant permission to run tools.
 | Existing design needing independent review | `egm-review` |
 | Review findings to assess and resolve | `egm-resolve` |
 | Reviewed or approved design ready to build, or one that is partly built | `swarm` |
+| Task without a design that parallel workers can share: many files to check, several causes to explore, or several attempts to compare | `swarm` |
 | A custom review with selected reviewers or standards | `egm-review-loop` |
 | Create or update documentation for an existing codebase | `egm-bootstrap` |
 | Compare checked-in documents with current code | `egm-drift-report` |

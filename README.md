@@ -4,7 +4,7 @@ Skills for coding agents, in one plugin that works in many harnesses.
 
 - **Router**: `mksit` selects the skill that fits your task and follows it. Add an action to choose directly, for example `/mksit:mksit review`.
 - **EGM**: Google's [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (Apache-2.0), copied from commit `4022150` with local changes. The `egm-*` skills draft a design, review it with fresh subagents, and build it stage by stage.
-- **Personal skills**: `setup` chooses the model for each subagent role. `pardon` restates the last message in plain language. `prove` checks that a change really works (adapted from [pstack](https://github.com/mksit/pstack), MIT); `swarm` and `egm-lite` use it.
+- **Personal skills**: `setup` chooses the model for each subagent role. `pardon` restates the last message in plain language. `prove` checks that a change really works (adapted from [pstack](https://github.com/mksit/pstack), MIT); `swarm` and `egm-lite` use it. `swarm` follows the four phases of pstack's `swarm`, with or without a design.
 
 ## Install
 

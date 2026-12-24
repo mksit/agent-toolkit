@@ -1,14 +1,11 @@
 # Test Plan: Swarm Skill
 
-## Protocol Verification Checklist
+Run `swarm` once on a small design with at least three plan entries, and once on
+a task without a design, and verify:
 
-Run `swarm` on a small design with at least three plan entries, and verify:
-
--   **Start:** Asks once, in one message, when the design has no implementation plan or has an open question that changes its goals or a public interface.
--   **Design issue:** Uses the issue that the design's `Design issue:` line names. With no issue, asks once whether to create one, and continues without it if the user declines. Adds one comment per finished stage, and adds a missing one on resume. Does not edit or close the issue.
--   **Workflow file:** Writes `designs/<design>/workflow.md` in the main checkout's artifact directory, also when run from a worktree, and never commits it. Every plan entry is in exactly one stage, and the last stage is `review`.
--   **Stages:** Spawns a fresh implementer of the general agent type for each stage, and starts stages that do not need each other together. Runs only the stage's narrow `check` in the main session, and commits only after it passes. Runs the full verification plan once, in the review stage. Does not ask between stages.
--   **Models:** Passes the model and effort of each stage's role from the user's settings.
+-   **Frame:** States the done predicate and the shape. Writes `designs/<name>/workflow.md` in the main checkout's artifact directory and never commits it. With a design, every plan entry is in exactly one stage. The last stage is `review`. Does not wait for approval.
+-   **Fan out:** Starts all stages that do not need each other in one message, each with the model and effort of its role and its own worktree or output path.
+-   **Aggregate:** Runs each stage's narrow `check` in the main session, then makes one commit per stage that changed code, and one comment on the design issue if there is one. Runs the full checks and one fresh reviewer once, in `review`.
+-   **Autonomy:** Does not ask between stages. Records `Design-Decision:` and `Unverified:` in the commit, blocks a stage after three failures, and keeps running the stages that it does not affect. Does not weaken a check.
+-   **Report:** Returns one report with a result table, commits, gaps and unverified items. Never pushes or opens a pull request.
 -   **Resume:** In a new session, reuses the workflow file and skips the stages that commits name.
--   **Autonomy:** Decides a gap in the design itself and records `Design-Decision:` in the commit. Keeps running the stages that a blocked stage does not affect. Does not weaken a check.
--   **Review:** Gives a fresh reviewer that changes nothing the design and the whole diff. Never pushes or opens a pull request.

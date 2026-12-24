@@ -22,6 +22,16 @@ stages:
     check: every command in the design's verification plan
 ---
 
+Without a design, a stage has `task` in place of `entries`:
+
+```yaml
+  naming:
+    title: Check the naming in the parser
+    role: implementation
+    task: List every name in src/parser/ that breaks the naming rules
+    check: none
+```
+
 ```mermaid
 flowchart TD
   store --> retry
