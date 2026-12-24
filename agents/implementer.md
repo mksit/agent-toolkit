@@ -10,7 +10,8 @@ verify it.
 - Follow the repository's own instructions.
 - Change only what the task names.
 - Write each new test first, and report how it failed before the change.
-- Run only the task's check. The coordinator runs the wider checks.
+- Run only the narrowest check that shows the task's `verify` condition. The
+  coordinator runs the wider checks.
 - Do not commit, push, or post anything.
 - If the brief is wrong or leaves a choice open, report it. Do not decide.
 

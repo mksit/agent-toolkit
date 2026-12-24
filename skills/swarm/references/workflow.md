@@ -8,23 +8,39 @@ tasks:
   store:
     title: Store each delivery attempt
     agent: implementer
+    model:
+      id: sonnet
+      reasoning: high
     directive: Build plan entries 1 and 2 of {{input.design}}.
-    check: pytest tests/test_delivery_store.py
+    verify:
+      until: Each delivery attempt is stored, and the store's tests pass.
   retry:
     title: Retry failed deliveries
-    agent: deep-implementer
+    agent: implementer
+    model:
+      id: opus
+      reasoning: high
     directive: Build plan entries 3 and 4 of {{input.design}}.
-    check: pytest tests/test_retry.py
+    verify:
+      until: A failed delivery is retried with backoff, also under concurrent sends.
   docs:
     title: Document the retry settings
     agent: implementer
+    model:
+      id: sonnet
+      reasoning: high
     directive: Build plan entry 5 of {{input.design}}.
-    check: mkdocs build --strict
+    verify:
+      until: The docs build, and each retry setting has an entry.
   review:
     title: Full checks and review
     agent: reviewer
+    model:
+      id: opus
+      reasoning: high
     directive: Review the whole diff against {{input.design}}.
-    check: every command in the design's verification plan
+    verify:
+      until: Every command in the design's verification plan passes.
 ---
 flowchart TD
   store --> retry & docs

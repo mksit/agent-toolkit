@@ -36,7 +36,6 @@ Run `/setup` (`/mksit:setup` in Claude Code). It proposes a model for each agent
 
 ```text
 implementer: claude = sonnet high
-deep-implementer: claude = opus high
 scout: claude = sonnet high
 reviewer: claude = opus high
 egm-design: claude = fable medium

@@ -41,23 +41,26 @@ issue, or any other change to an issue.
    - A task is one agent's slice. Its `directive` says what to do. With a
      design, it names plan entries by number, and every entry is in exactly one
      task.
-   - `agent` is `implementer` for a task that changes files, `deep-implementer` for
+   - `agent` is `implementer` for a task that changes files, `scout` for a
+     question that changes no file, and `reviewer` for the last task. The agent
+     sets the tools.
+   - `model` holds the task's model as `id` and its effort as `reasoning`. Read
+     *Agent Models* of
+     [execution instructions](../../resources/execution_instructions.md) and
+     `~/.agents/models.md` now, and copy the agent's values for your harness
+     into each task. If the agent has none, leave `model` out. For
      concurrency, GPU kernels, numerics, or an interface that several modules
-     use, `scout` for a question that changes no file, and `reviewer` for the last task.
-     The agent sets the tools and, through *Agent Models* of
-     [execution instructions](../../resources/execution_instructions.md), the
-     model.
+     use, give the task the `reviewer` line's values instead. The user may
+     change one task's `model` in the file.
    - Plan for width. Tasks joined by `&`, or with no arrow between them, run at
      the same time. An arrow means the second task needs what the first one
      makes. Two tasks with no path between them must not change the same file.
-   - `check` is the narrowest command that runs what the task changes, such as
-     one test file or one build target. The full suite and slow runs belong to
-     the last task, `review`.
+   - `verify.until` is one sentence that says when the task is done. Write a
+     condition, not a command. The full suite and slow runs belong to the last
+     task, `review`.
    - Do not record progress in the file. The commits hold it.
-5. Read *Agent Models* and `~/.agents/models.md` now, and note the model and
-   effort for each agent in the workflow.
-6. If tasks change code and you are on the default branch, create a branch.
-7. **Show the workflow.** Before the first agent starts, your message to the
+5. If tasks change code and you are on the default branch, create a branch.
+6. **Show the workflow.** Before the first agent starts, your message to the
    user holds the flowchart in a `mermaid` code block, one line per task with
    its agent and model, and the path of the workflow file. The user reads the
    workflow from this message, so never skip it. Then begin. Do not wait.
@@ -67,7 +70,8 @@ issue, or any other change to an issue.
 Take every task whose earlier tasks are done. A task is done when a commit
 names it, or when this session holds its result. Spawn one agent for each, all
 in one message, of the type its `agent` names (`mksit:implementer` in Claude Code),
-and pass the model and effort you noted for it in Frame. If your harness does not offer
+and pass the `id` and `reasoning` of its `model` as the model and effort.
+A task without `model` runs on the session's model. If your harness does not offer
 that agent, or the agent lacks a tool it needs, use the general agent type and
 tell it to read `agents/<agent>.md` of this plugin first. Give each agent that
 writes its own git
@@ -87,17 +91,19 @@ If an agent drops out, proceed without it and note it.
    brief names, and respawn that agent once. After a second miss, record a gap.
    A gap does not count as a pass. Do not paste raw agent dumps.
 2. If the task changed code, apply its diff to the branch, remove the worktree,
-   and run the task's `check` yourself. The agent cannot pass its own task.
-   Commit only that task's files. The message says what changed and the check's
-   result, and ends with:
+   and verify the task yourself: run the narrowest command that shows its
+   `verify.until` condition, such as one test file or one build target. The
+   agent cannot pass its own task.
+   Commit only that task's files. The message says what changed, the command
+   you ran and its result, and ends with:
 
    ```text
    Design: <issue, or the path of the design or the workflow file>
    Workflow-Task: <task>
    ```
 
-3. With a design issue, add one comment for the task: the commit, the check and
-   its result. Do not edit the issue's text or close it. Never post a secret, a
+3. With a design issue, add one comment for the task: the commit, the command
+   and its result. Do not edit the issue's text or close it. Never post a secret, a
    local path, or a raw log.
 4. For a race, apply the selection rule declared up front.
 5. Go back to Phase B while a task other than `review` is left.
@@ -116,7 +122,7 @@ the user to confirm a task, a choice, or a fix.
   smallest option that meets its goals and follows the repository. Add
   `Design-Decision: <choice and reason>` to the commit message.
 - **A task fails:** find the cause before the next attempt. Give the third
-  attempt to `deep-implementer`. After three failures the task is blocked.
+  attempt the `reviewer` line's model. After three failures the task is blocked.
 - **A check cannot run:** run the closest check that can. Commit with
   `Unverified: <check and reason>`.
 - **A task is blocked:** save its diff beside the workflow file, undo only that

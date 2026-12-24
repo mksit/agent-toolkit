@@ -19,7 +19,7 @@ that section, those names and the current file first.
     Otherwise show one table with each agent, its current value for this
     harness, and the value you propose, and ask the user to accept or correct
     it. Propose the current value where there is one. For an agent with no
-    value, propose a strong model for `deep-implementer`, `reviewer`,
+    value, propose a strong model for `reviewer`,
     `egm-design`, `egm-synthesizer`, `egm-bootstrap-orchestrator`,
     `egm-zoom-out`, `egm-codebase-details` and `egm-implementation-readiness`,
     and a cheaper one for the others, each at `high` effort if the tool has it.
