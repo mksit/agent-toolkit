@@ -65,10 +65,11 @@ its role has for your harness.
 | Role | Subagents |
 | --- | --- |
 | design critique | `egm-design` |
-| code and plan review | `egm-zoom-out`, `egm-codebase-details`, `egm-implementation-readiness`, both `egm-lite` reviewers, the `swarm` reviewer |
+| code and plan review | `egm-zoom-out`, `egm-codebase-details`, `egm-implementation-readiness`, both `egm-lite` reviewers, `reviewer` |
 | coordination | `egm-synthesizer`, `egm-bootstrap-orchestrator` |
-| text review | `egm-comprehension`, `egm-structural`, `egm-style`, `egm-inventive-catalyst` |
-| implementation, hard implementation | the `swarm` implementer, by the stage's `role` |
+| text review | `egm-comprehension`, `egm-structural`, `egm-style`, `egm-inventive-catalyst`, `scout` |
+| implementation | `worker` |
+| hard implementation | `deep-worker` |
 
 *   **No choice made**: If the file, the role's line, or a value for your
     harness is missing, or the subagent is not in the table, pass no model or

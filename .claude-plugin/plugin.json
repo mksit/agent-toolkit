@@ -1,7 +1,7 @@
 {
   "name": "mksit",
   "displayName": "Agent Toolkit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "EGM design and review workflows, and personal skills.",
   "author": {
     "name": "mksit"
@@ -25,6 +25,10 @@
     "./.claude-plugin/agents/structural.md",
     "./.claude-plugin/agents/style.md",
     "./.claude-plugin/agents/synthesizer.md",
-    "./.claude-plugin/agents/zoom_out.md"
+    "./.claude-plugin/agents/zoom_out.md",
+    "./.claude-plugin/agents/worker.md",
+    "./.claude-plugin/agents/deep_worker.md",
+    "./.claude-plugin/agents/scout.md",
+    "./.claude-plugin/agents/reviewer.md"
   ]
 }

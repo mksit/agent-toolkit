@@ -1,41 +1,31 @@
 ---
-design: design.md
-stages:
+kind: Workflow
+name: retry-deliveries
+description: Build the retry design for failed deliveries.
+inputs:
+  design: design.md
+tasks:
   store:
     title: Store each delivery attempt
-    role: implementation
-    entries: [1, 2]
+    agent: worker
+    directive: Build plan entries 1 and 2 of {{input.design}}.
     check: pytest tests/test_delivery_store.py
   retry:
     title: Retry failed deliveries
-    role: hard implementation
-    entries: [3, 4]
+    agent: deep-worker
+    directive: Build plan entries 3 and 4 of {{input.design}}.
     check: pytest tests/test_retry.py
   docs:
     title: Document the retry settings
-    role: implementation
-    entries: [5]
+    agent: worker
+    directive: Build plan entry 5 of {{input.design}}.
     check: mkdocs build --strict
   review:
-    title: Review the whole diff against the design
-    role: code and plan review
+    title: Full checks and review
+    agent: reviewer
+    directive: Review the whole diff against {{input.design}}.
     check: every command in the design's verification plan
 ---
-
-Without a design, a stage has `task` in place of `entries`:
-
-```yaml
-  naming:
-    title: Check the naming in the parser
-    role: implementation
-    task: List every name in src/parser/ that breaks the naming rules
-    check: none
-```
-
-```mermaid
 flowchart TD
-  store --> retry
-  store --> docs
-  retry --> review
-  docs --> review
-```
+  store --> retry & docs
+  retry & docs --> review
