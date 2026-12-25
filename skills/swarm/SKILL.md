@@ -97,9 +97,12 @@ If an agent drops out, proceed without it and note it.
    you ran and its result, and ends with:
 
    ```text
-   Design: <issue, or the path of the design or the workflow file>
    Workflow-Task: <task>
    ```
+
+   With a design issue, add `Design: <issue>` above that line. Never put the
+   path of the design or the workflow file in a commit message: those files
+   are not committed.
 
 3. With a design issue, add one comment for the task: the commit, the command
    and its result. Do not edit the issue's text or close it. Never post a secret, a
