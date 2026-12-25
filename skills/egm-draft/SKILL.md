@@ -76,8 +76,10 @@ Format Module resolved via [format resolver](../../resources/formats/resolver.md
     corrections, or decisions.
 11. **One Question at a Time**: At every interactive gate (structured question
     tool such as `ask_question`, if your harness has one, or plain chat), ask
-    one question and wait for the answer. Give clear, action-oriented options
-    without `(Recommended)` prefixes.
+    one question and wait for the answer. Give clear, action-oriented options.
+    Put the option you recommend first and mark it `(Recommended)`, with one
+    sentence of reason. The architecture gates of constraint 12 are the one
+    exception.
 12. **Author Decides Architecture**: When a design decision has more than one
     defensible answer (e.g., data model, component boundaries, storage,
     protocols), present up to three options, each with its mechanism,

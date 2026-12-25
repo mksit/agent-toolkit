@@ -104,9 +104,26 @@ If an agent drops out, proceed without it and note it.
 3. With a design issue, add one comment for the task: the commit, the command
    and its result. Do not edit the issue's text or close it. Never post a secret, a
    local path, or a raw log.
-4. For a race, apply the selection rule declared up front.
-5. Go back to Phase B while a task other than `review` is left.
-6. In `review`, run the full checks once and follow
+4. Report the task to the user in the chat, in this format. Leave out a line
+   that has no content. Then continue. Do not wait for an answer.
+
+   ```markdown
+   ### Task `<task>`: <title> — PASS | ISSUES | BLOCKED
+
+   **Goal:** <what the task was for>
+   **Agent:** <agent>, <model> <reasoning>
+   **Changes:**
+   - <file or area>: <what changed>
+   **Verify:** `<command>` → <result>, against "<verify.until>"
+   **Decisions:** <each Design-Decision, with its reason>
+   **Unverified / gaps:** <each check that did not run, and why>
+   **Commit:** <short hash>
+   **Next:** <the tasks that start now>
+   ```
+
+5. For a race, apply the selection rule declared up front.
+6. Go back to Phase B while a task other than `review` is left.
+7. In `review`, run the full checks once and follow
    [prove](../prove/SKILL.md) for the whole change. If code changed, give one
    fresh `reviewer` the design or request and the whole diff.
    Fix the valid findings as a task named `review-fix`, and run again only the

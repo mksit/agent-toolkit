@@ -102,8 +102,9 @@ Applies strictly to `egm-brainstorm`, `egm-draft`, and `egm-review` (not
 *   **Interaction Invariants**: At every interactive single-select gate
     (structured question tool such as `ask_question`, if your harness has one,
     or plain chat), ask one question and wait for the answer. Set
-    `is_multi_select: false`, provide clear action-oriented options without
-    `(Recommended)` prefixes, and never emit a structured question call with
+    `is_multi_select: false`, provide clear action-oriented options, put the
+    option you recommend first and mark it `(Recommended)` with one sentence of
+    reason, and never emit a structured question call with
     empty visible chat text. Ask open-ended text inputs (such as file paths or
     lists) in plain chat. For a harness that batches tool calls, see
     [Question Gates](../docs/harnesses.md#question-gates).

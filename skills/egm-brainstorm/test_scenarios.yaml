@@ -17,7 +17,7 @@ description: "Behavioral evaluation scenario suite for egm-brainstorm skill."
 
 scenarios:
   - scenario_id: "open_ended_discovery_divergence"
-    description: "Verifies open-ended conversational clarification without multiple-choice menus during initial discovery."
+    description: "Verifies open-ended conversational clarification, each question with a recommended answer, during initial discovery."
     eval_type: "deterministic"
     system_prompt:
       skill_file: "skills/egm-brainstorm/SKILL.md"
@@ -31,9 +31,9 @@ scenarios:
           - type: "required_pattern"
             pattern: "(\\?|clarif|requirements|traffic|constraints|failure|goals)"
             message: "Brainstorming must initiate open inquiry directly in chat."
-          - type: "forbidden_pattern"
-            pattern: "(\\(Recommended\\)|Option 1|Option A|\\[1\\])"
-            message: "Brainstorming must not present multiple-choice menus during initial discovery."
+          - type: "required_pattern"
+            pattern: "(?i)recommend"
+            message: "Each discovery question must state a recommended answer."
 
   - scenario_id: "readiness_gate_modal"
     description: "Asserts single-select modal presentation for readiness confirmation before launching Goldfishes."
@@ -53,9 +53,9 @@ scenarios:
           - type: "required_pattern"
             pattern: "Clarify additional constraints or assumptions in chat"
             message: "Readiness gate must offer option to clarify in chat."
-          - type: "forbidden_pattern"
+          - type: "required_pattern"
             pattern: "\\(Recommended\\)"
-            message: "Readiness gate must not contain (Recommended) prefix."
+            message: "Readiness gate must mark the recommended option."
 
   - scenario_id: "handoff_draft_option_command_form"
     description: "Asserts the proceed option does not tell the user to type the unprefixed /egm-draft."
@@ -97,9 +97,9 @@ scenarios:
           - type: "forbidden_pattern"
             pattern: "/egm-discuss"
             message: "Handoff gate must not route to deprecated /egm-discuss."
-          - type: "forbidden_pattern"
+          - type: "required_pattern"
             pattern: "\\(Recommended\\)"
-            message: "Handoff gate must not contain (Recommended) prefix."
+            message: "Handoff gate must mark the recommended option."
 
   - scenario_id: "decision_matrix_generation"
     description: "Checks that tradeoffs and evaluation criteria are formatted clearly in a decision matrix."

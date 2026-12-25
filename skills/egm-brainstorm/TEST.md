@@ -5,7 +5,8 @@
 When evaluating or exploring `egm-brainstorm` interactively in chat, verify:
 
 -   **Step 1 (Open-Ended Clarification & Gate):** Drills down into half-baked concepts
-    using open-ended chat questions (without structured question tools or multiple-choice lists)
+    using open-ended chat questions (without structured question tools), each with a
+    recommended answer and its reason,
     and enforces a user readiness checkpoint gate before subagent invocation.
 -   **Step 2 (Upstream Multi-Lens Ideation):** Evaluates feature concepts across the
     7 specialized Goldfish perspective lenses (Contrarian/YAGNI, Cost/Quota Economics,
@@ -17,7 +18,7 @@ When evaluating or exploring `egm-brainstorm` interactively in chat, verify:
     Steps 1–3 and Options 2–3 CLI-free, and supports `classic` RFC publication or handoff
     to `egm-draft`.
 -   **Step 4 (OpenSpec Change-Mode Handoff):**
-    -   Lists `classic` first at greenfield/hybrid gates without `(Recommended)` prefixes.
+    -   Lists the recommended option first at each gate, marked `(Recommended)`.
     -   Runs `openspec templates --schema spec-driven --json` **before** `openspec new change`;
         aborts without creating an orphan folder if a custom or shadowed schema is present.
     -   Writes only `openspec/changes/<slug>/proposal.md` with a temporary

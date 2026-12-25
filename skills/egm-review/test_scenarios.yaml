@@ -56,9 +56,9 @@ scenarios:
           - type: "required_pattern"
             pattern: "Feature [sS]pec only"
             message: "Preset modal must include Feature spec only."
-          - type: "forbidden_pattern"
+          - type: "required_pattern"
             pattern: "\\(Recommended\\)"
-            message: "Preset modal must not contain (Recommended) prefix."
+            message: "Preset modal must mark the recommended option."
 
   - scenario_id: "feature_spec_gates_only_bypass_flow"
     description: "Asserts that selecting Feature Spec Gates Only bypasses split discovery and halts before Stage 9."

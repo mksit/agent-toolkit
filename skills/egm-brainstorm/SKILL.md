@@ -55,8 +55,10 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     thoroughly clear. You **MUST NOT** spawn subagents until the user explicitly
     confirms readiness after reviewing the anchored working hypothesis. You are
     **STRICTLY FORBIDDEN** from using structured question tools (`ask_question`)
-    or supplying pre-canned multiple-choice candidate answers during open-ended
-    questioning.
+    during open-ended questioning. Each question states the answer you
+    recommend and one sentence of reason, from the code and from what the user
+    said. The user accepts it or corrects it. If you have no basis for an
+    answer, say so and do not invent one.
 3.  **Parallel Goldfish Reviews**: You **MUST** evaluate the feature concept
     across specialized Goldfish lenses simultaneously to prevent sequential bias
     and maximize critique breadth.
@@ -86,8 +88,9 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     corrections, or decisions.
 12. **One Question at a Time**: At every interactive gate (structured question
     tool such as `ask_question`, if your harness has one, or plain chat), ask
-    one question and wait for the answer. Give clear, action-oriented options
-    without `(Recommended)` prefixes.
+    one question and wait for the answer. Give clear, action-oriented options.
+    Put the option you recommend first and mark it `(Recommended)`, with one
+    sentence of reason.
 
 ## The Goldfish Brainstorming Lenses
 
@@ -119,9 +122,9 @@ Steps 1–3 and Step 4 Options 2–3 never invoke external format CLIs.
     launching subagents after a single response. Continue asking targeted,
     open-ended clarifying questions across multiple chat turns as needed until
     the problem statement, constraints, and target behavior are thoroughly
-    defined. Do NOT use structured question tools (`ask_question`) and do NOT
-    provide candidate multiple-choice options during problem exploration. Ask
-    open-ended questions directly in chat:
+    defined. Do NOT use structured question tools (`ask_question`) during
+    problem exploration. Ask open-ended questions directly in chat, each with
+    the answer you recommend and its reason (Execution Constraint 2):
 
     *   *What specific problem, bottleneck, or pain point does this solve?*
     *   *Who or what system will consume this feature, and under what
@@ -224,7 +227,8 @@ The `concepts_brief.md` artifact follows this structure:
     `concepts_brief.md` has been updated (give its path). Highlight 2-3 key
     objections or open risks raised by the Goldfish reviewers.
 2.  **Iterate**: Ask the user how they wish to address the Goldfish objections
-    (e.g., pivoting the approach, narrowing scope, or adding constraints).
+    (e.g., pivoting the approach, narrowing scope, or adding constraints). For
+    each objection, state the response you recommend and its reason.
 3.  **Loop Back**: Repeat Steps 1 and 2 to re-run or update the Goldfish
     analysis until the concept has survived scrutiny and the user is satisfied.
 

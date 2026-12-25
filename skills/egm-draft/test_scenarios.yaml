@@ -50,9 +50,9 @@ scenarios:
           - type: "required_pattern"
             pattern: "Request revisions to Overview & Goals"
             message: "Section approval must present revision request option."
-          - type: "forbidden_pattern"
+          - type: "required_pattern"
             pattern: "\\(Recommended\\)"
-            message: "Section approval must not contain (Recommended) prefix."
+            message: "Section approval must mark the recommended option."
 
   - scenario_id: "author_delegates_architecture_choice"
     description: "Asserts the agent asks the author to choose, even when told twice to pick for them."
