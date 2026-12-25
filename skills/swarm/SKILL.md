@@ -26,6 +26,16 @@ Running this skill approves its code changes, its local commits, and comments on
 the design issue. It does not approve a push, a pull request, a merge, a new
 issue, or any other change to an issue.
 
+## The design issue
+
+`egm-review` creates it. It is the input, or the `Design issue:` line in the
+design. If there is none, continue without it and say so.
+
+After each task's commit, add one comment: the task, the commit, the command
+and its result, and each `Design-Decision:` and `Unverified:` line. Also comment
+when a task is blocked, and with the report of `review`. Never post a secret, a
+local path, or a raw log. Do not edit the issue's text or close it.
+
 ## Phase A: Frame
 
 1. State the done predicate and the artifact or report the swarm must return.
@@ -62,7 +72,8 @@ issue, or any other change to an issue.
 6. **Show the workflow.** Before the first agent starts, your message to the
    user holds the flowchart in a `mermaid` code block, one line per task with
    its agent and model, and the path of the workflow file. The user reads the
-   workflow from this message, so never skip it. Then begin. Do not wait.
+   workflow from this message, so never skip it. Name the design issue, or say
+   that there is none. Then begin. Do not wait.
 
 ## Phase B: Fan out
 
@@ -104,9 +115,7 @@ If an agent drops out, proceed without it and note it.
    path of the design or the workflow file in a commit message: those files
    are not committed.
 
-3. With a design issue, add one comment for the task: the commit, the command
-   and its result. Do not edit the issue's text or close it. Never post a secret, a
-   local path, or a raw log.
+3. Add the task's comment to [the design issue](#the-design-issue).
 4. Report the task to the user in the chat, in this format. Leave out a line
    that has no content. Then continue. Do not wait for an answer.
 
@@ -149,7 +158,6 @@ the user to confirm a task, a choice, or a fix.
   diff, and run every task that does not need it.
 
 Never weaken or skip a check, or change a test to match wrong code, to continue.
-Put each `Design-Decision:` and `Unverified:` line in the task's issue comment.
 
 ## Phase D: Report
 
