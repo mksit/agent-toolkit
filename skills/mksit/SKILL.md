@@ -38,7 +38,7 @@ or user familiarity, skip a gate, or grant permission to run tools.
 - Then interpret action arguments:
   `brainstorm`, `draft`, `review`, `resolve`, `review-loop`, `lite`, `bootstrap`,
   and `drift-report` select the corresponding `egm-*` skill; `swarm`, `prove`,
-  `setup`, and `pardon` select the skill of the same name; `in-chat` selects
+  `setup`, `pardon`, `no-comments`, and `why` select the skill of the same name; `in-chat` selects
   `egm-in-chat` only when installed. For example, `/mksit draft` selects `egm-draft`; `/mksit review` selects `egm-review` unless an active workflow
   owns `review`. Ask before an action argument switches away from active work.
   If Lite is inactive, ask what the user wants to start or resume when given
@@ -64,6 +64,8 @@ or user familiarity, skip a gate, or grant permission to run tools.
 | Finished change to check, or a measured number to trust | `prove` |
 | Choose the model or effort for an agent | `setup` |
 | The last message was hard to understand | `pardon` |
+| Comments to remove from a diff or from files | `no-comments` |
+| Why code works this way, or why a decision was made | `why` |
 | Explore, plan, or critique a document in chat without independent review | `egm-in-chat`, when installed |
 
 ## Adapt the guidance

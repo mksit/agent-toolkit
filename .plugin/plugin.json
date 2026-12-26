@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mksit",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "EGM design and review workflows, and personal skills.",
   "author": {
     "name": "mksit"

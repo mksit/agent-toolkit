@@ -1,0 +1,5 @@
+interface:
+  display_name: "Why"
+  short_description: "Explain a decision from commits and PR discussions"
+policy:
+  allow_implicit_invocation: false
