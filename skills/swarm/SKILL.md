@@ -154,6 +154,10 @@ the user to confirm a task, a choice, or a fix.
   comment, a name), fix it in the task's commit. Add
   `Design-Decision: <what was wrong and the correction>`. Never leave known
   wrong information and call it out of scope.
+- **A problem found outside a task** (a defect, wrong information, a check that
+  already failed): do not call it out of scope. Add a task for it to the
+  workflow and fix it before `review`. Put it in the report as open only when
+  the fix changes the design's goals.
 - **A task fails:** find the cause before the next attempt. Give a
   failed `fast-worker` task to `implementer`. Give the third attempt one step
   more `reasoning`. After three failures the task is blocked.
