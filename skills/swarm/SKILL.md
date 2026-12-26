@@ -146,9 +146,14 @@ If an agent drops out, proceed without it and note it.
 Work until `review` is done. Do not end your turn between tasks, and do not ask
 the user to confirm a task, a choice, or a fix.
 
-- **The design or request leaves a choice, or is wrong about a detail:** take the
-  smallest option that meets its goals and follows the repository. Add
+- **The design or request leaves a choice:** take the smallest option that
+  meets its goals and follows the repository. Add
   `Design-Decision: <choice and reason>` to the commit message.
+- **The design is wrong about a fact:** correct it where it is written. Fix the
+  design file. If the repository holds the same wrong information (a doc, a
+  comment, a name), fix it in the task's commit. Add
+  `Design-Decision: <what was wrong and the correction>`. Never leave known
+  wrong information and call it out of scope.
 - **A task fails:** find the cause before the next attempt. Give a
   failed `fast-worker` task to `implementer`. Give the third attempt one step
   more `reasoning`. After three failures the task is blocked.
