@@ -154,6 +154,10 @@ the user to confirm a task, a choice, or a fix.
   comment, a name), fix it in the task's commit. Add
   `Design-Decision: <what was wrong and the correction>`. Never leave known
   wrong information and call it out of scope.
+- **The plan leads to a problem:** the plan does not excuse it. Never work
+  around a problem, or leave it, because the design or the workflow planned the
+  work that way. Fix the problem at its cause, change the design file and the
+  workflow to match, and add `Design-Decision: <the problem and the change>`.
 - **A problem found outside a task** (a defect, wrong information, a check that
   already failed): do not call it out of scope. Add a task for it to the
   workflow and fix it before `review`. Put it in the report as open only when

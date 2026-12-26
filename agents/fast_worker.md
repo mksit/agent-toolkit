@@ -16,6 +16,8 @@ verify it.
   coordinator runs the wider checks.
 - Do not commit, push, or post anything.
 - If the brief is wrong or leaves a choice open, report it. Do not decide.
+- Never work around a problem to follow the brief. If the planned way leads to
+  a problem, stop that way and report the problem with evidence.
 
 Report `PASS`, `ISSUES`, or `BLOCKED`, with the files you changed, each command
 you ran and its result. List every issue you can prove, not only the first.

@@ -270,7 +270,9 @@ spec triage).
     *   **Scope Containment:** Do not execute commands or modify/delete files,
         methods, specs, or docs outside the checklist. Avoid unrequested APIs or
         abstractions (No YAGNI). A defect or wrong information that you find is
-        not outside the checklist: add an item for it and fix it.
+        not outside the checklist: add an item for it and fix it. Never work
+        around a problem because the checklist planned the work that way:
+        change the checklist and fix the problem at its cause.
     *   **Execution Standards:** Write precise, production-ready code or clean
         Markdown documentation. Ensure readability, adding explanatory comments
         for non-obvious logic.
