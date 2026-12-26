@@ -149,19 +149,13 @@ the user to confirm a task, a choice, or a fix.
 - **The design or request leaves a choice:** take the smallest option that
   meets its goals and follows the repository. Add
   `Design-Decision: <choice and reason>` to the commit message.
-- **The design is wrong about a fact:** correct it where it is written. Fix the
-  design file. If the repository holds the same wrong information (a doc, a
-  comment, a name), fix it in the task's commit. Add
-  `Design-Decision: <what was wrong and the correction>`. Never leave known
-  wrong information and call it out of scope.
-- **The plan leads to a problem:** the plan does not excuse it. Never work
-  around a problem, or leave it, because the design or the workflow planned the
-  work that way. Fix the problem at its cause, change the design file and the
-  workflow to match, and add `Design-Decision: <the problem and the change>`.
-- **A problem found outside a task** (a defect, wrong information, a check that
-  already failed): do not call it out of scope. Add a task for it to the
-  workflow and fix it before `review`. Put it in the report as open only when
-  the fix changes the design's goals.
+- **You or an agent finds a problem** (a defect, wrong information in the
+  design or the repository, a plan that leads to a wrong result): fix it at its
+  cause. Never work around it or leave it because of the plan or the task's
+  scope. Fix it in the task's commit, or add a task for it before `review`.
+  Correct the design file and the workflow to match, and add
+  `Design-Decision: <the problem and the fix>`. Leave it open in the report
+  only when the fix changes the design's goals.
 - **A task fails:** find the cause before the next attempt. Give a
   failed `fast-worker` task to `implementer`. Give the third attempt one step
   more `reasoning`. After three failures the task is blocked.
